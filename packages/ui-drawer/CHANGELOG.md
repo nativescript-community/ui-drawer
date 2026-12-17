@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.2.0](https://github.com/nativescript-community/ui-drawer/compare/v0.1.32...v0.2.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** type the drawer JSX attributes from `DrawerProperties` ([97f526d](https://github.com/nativescript-community/ui-drawer/commit/97f526d27f5db3ee29927a26c64298a838483fc6))
+
 ## [0.1.32](https://github.com/nativescript-community/ui-drawer/compare/v0.1.31...v0.1.32) (2026-08-17)
 
 ### Bug Fixes
