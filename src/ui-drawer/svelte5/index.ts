@@ -1,9 +1,10 @@
-// Types only, for @nativescript-community/svelte-native >= 5 (svelte-check): `import '@nativescript-community/ui-drawer/svelte5'`.
-// The runtime binding is `../svelte` (`DrawerElement.register()`), it works with svelte-native 5 too.
+// The single entry of a Svelte 5 app: the element (same as `../svelte`, `register()` included) and the `drawer` JSX typings.
+// The `reference` brings in the `svelteNative.JSX` types declared below: an `import type {}` would be dropped by the declaration emit.
+/// <reference types="@nativescript-community/svelte-native" preserve="true" />
 import type { Color } from '@nativescript/core';
-// brings in the `svelteNative.JSX` types declared below
-import type {} from '@nativescript-community/svelte-native';
 import type { DrawerEventData, DrawerProperties } from '..';
+
+export { default } from '../svelte';
 
 // The attributes are the `DrawerProperties` of the plugin; only what a template writes differently is here.
 declare global {
