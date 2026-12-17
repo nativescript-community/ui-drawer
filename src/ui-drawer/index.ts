@@ -7,6 +7,7 @@ import {
     HandlerType,
     Manager,
     PanGestureHandler,
+    PanGestureHandlerOptions,
     install as installGestures
 } from '@nativescript-community/gesturehandler';
 import { Animation, AnimationDefinition, Application, CSSType, Color, CoreTypes, EventData, GridLayout, Property, Utils, View, booleanConverter } from '@nativescript/core';
@@ -113,46 +114,80 @@ export interface TrData {
 export type TranslationFunctionType = (side: Side | VerticalSide, width: number, value: number, delta: number, progress: number, drawer: Drawer) => TrData;
 export type AnimationFunctionType = (side: Side | VerticalSide, duration: number, trData: TrData, animationParams: AnimationDefinition[], drawer: Drawer) => Promise<void>;
 
+/**
+ * The attributes of a `<drawer>`: the JSX typings of the svelte5 binding are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `Drawer` below.
+ */
+export interface DrawerProperties {
+    leftDrawer?: View;
+    rightDrawer?: View;
+    bottomDrawer?: View;
+    topDrawer?: View;
+    mainContent: View;
+
+    leftDrawerMode: Mode;
+    rightDrawerMode: Mode;
+    bottomDrawerMode: Mode;
+    topDrawerMode: Mode;
+    gestureTag: number;
+    gestureMinDist: number;
+    gestureHandlerOptions: Partial<PanGestureHandlerOptions>;
+    waitFor: any[];
+    simultaneousHandlers: any[];
+    shouldStartSheetDragging?: (side: Side | VerticalSide) => boolean;
+    shouldPan?: (side: Side | VerticalSide) => boolean;
+    leftSwipeDistance: number;
+    rightSwipeDistance: number;
+    bottomSwipeDistance: number;
+    topSwipeDistance: number;
+    backdropColor: Color;
+    backdropProperties: Record<string, any>;
+    leftOpenedDrawerAllowDraging: boolean;
+    rightOpenedDrawerAllowDraging: boolean;
+    bottomOpenedDrawerAllowDraging: boolean;
+    topOpenedDrawerAllowDraging: boolean;
+    leftClosedDrawerAllowDraging: boolean;
+    rightClosedDrawerAllowDraging: boolean;
+    bottomClosedDrawerAllowDraging: boolean;
+    topClosedDrawerAllowDraging: boolean;
+    gestureEnabled: boolean;
+    backdropTapGestureEnabled: boolean;
+    startingSide: Side | VerticalSide | 'none';
+    openAnimationDuration: number;
+    closeAnimationDuration: number;
+    translationFunction?: TranslationFunctionType;
+    animationFunction?: AnimationFunctionType;
+    backDropEnabled: boolean;
+}
+export interface Drawer extends DrawerProperties {}
+
 @CSSType('Drawer')
 export class Drawer extends GridLayout {
-    public leftDrawer?: View;
-    public rightDrawer?: View;
-    public bottomDrawer?: View;
-    public topDrawer?: View;
-    public mainContent: View;
     public backDrop: View;
 
-    public leftDrawerMode;
-    public rightDrawerMode;
-    public bottomDrawerMode;
-    public topDrawerMode;
-    public gestureTag = PAN_GESTURE_TAG;
-    public gestureMinDist = 10;
-    public gestureHandlerOptions;
-    public waitFor = [];
-    public simultaneousHandlers = [];
-    public shouldStartSheetDragging?: (side: Side | VerticalSide) => boolean;
-    public shouldPan?: (side: Side | VerticalSide) => boolean;
-    public leftSwipeDistance = 40;
-    public rightSwipeDistance = 40;
-    public bottomSwipeDistance = 40;
-    public topSwipeDistance = 40;
-    public backdropColor = new Color('rgba(0, 0, 0, 0.7)');
-    public backdropProperties = {};
-    public leftOpenedDrawerAllowDraging = true;
-    public rightOpenedDrawerAllowDraging = true;
-    public bottomOpenedDrawerAllowDraging = true;
-    public topOpenedDrawerAllowDraging = true;
-    public leftClosedDrawerAllowDraging = true;
-    public rightClosedDrawerAllowDraging = true;
-    public bottomClosedDrawerAllowDraging = true;
-    public topClosedDrawerAllowDraging = true;
+    public gestureTag: number = PAN_GESTURE_TAG;
+    public gestureMinDist: number = 10;
+    public waitFor: any[] = [];
+    public simultaneousHandlers: any[] = [];
+    public leftSwipeDistance: number = 40;
+    public rightSwipeDistance: number = 40;
+    public bottomSwipeDistance: number = 40;
+    public topSwipeDistance: number = 40;
+    public backdropColor: Color = new Color('rgba(0, 0, 0, 0.7)');
+    public backdropProperties: Record<string, any> = {};
+    public leftOpenedDrawerAllowDraging: boolean = true;
+    public rightOpenedDrawerAllowDraging: boolean = true;
+    public bottomOpenedDrawerAllowDraging: boolean = true;
+    public topOpenedDrawerAllowDraging: boolean = true;
+    public leftClosedDrawerAllowDraging: boolean = true;
+    public rightClosedDrawerAllowDraging: boolean = true;
+    public bottomClosedDrawerAllowDraging: boolean = true;
+    public topClosedDrawerAllowDraging: boolean = true;
     public panGestureHandler: PanGestureHandler;
-    public gestureEnabled = true;
-    public backdropTapGestureEnabled = true;
-    public startingSide: Side | VerticalSide;
-    public openAnimationDuration = OPEN_DURATION;
-    public closeAnimationDuration = CLOSE_DURATION;
+    public gestureEnabled: boolean = true;
+    public backdropTapGestureEnabled: boolean = true;
+    public openAnimationDuration: number = OPEN_DURATION;
+    public closeAnimationDuration: number = CLOSE_DURATION;
 
     private mIsPanning = false;
     private mIsAnimating = false;
@@ -166,9 +201,6 @@ export class Drawer extends GridLayout {
     // private mNeedToSetSide: Side | VerticalSide;
     private mModes: Partial<{ [k in Side | VerticalSide]: Mode }> = {};
 
-    translationFunction?: TranslationFunctionType;
-
-    animationFunction?: AnimationFunctionType;
     backDropEnabled: boolean = true;
 
     constructor() {
